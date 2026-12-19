@@ -16,6 +16,20 @@ The app uses SwiftUI, SwiftData, Swift concurrency, the Network framework and XC
 
 The Xcode simulator build and the Swift package XCTest suite are described in [README.md](README.md). The package tests cover disk persistence, reconnect behavior, duplicate prevention, cancellation, retry scheduling, API responses and observable UI state. The package does not run SwiftUI rendering or the live iOS network monitor.
 
+The final Xcode simulator build succeeded. The macOS Swift package ran 30 XCTest cases with zero failures. The reconnect regression test verified automatic state updates and synchronization using a mock network monitor. Live connectivity and screen rendering still require manual verification.
+
+## Codex usage disclosure
+
+Codex assisted with the final code review, build and test execution, and preparation of the repository documentation. The app's implementation and any other AI assistance should be disclosed according to the assignment's rules.
+
+## Suggested submission message
+
+Hello,
+
+Please find my FieldVisitTracker assignment. The native iOS app records visits locally, synchronizes them when connectivity returns and retries transient failures. It uses SwiftUI, SwiftData and Swift concurrency with MVVM. The README includes setup and test instructions, and this document includes the demonstration checklist and verification summary.
+
+Thank you.
+
 ## Limitations and future work
 
 The API is an in-process mock and its server-side records disappear when the process exits. A production service would need durable idempotency records. iOS may suspend the app in the background, and synchronization resumes when it becomes active. Permanent failures have no manual retry action. Future work could include a real API, UI tests and accessibility audits.
